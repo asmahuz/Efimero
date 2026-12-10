@@ -1,0 +1,172 @@
+:root {
+  --bg: #050a1c;          /* أزرق غامق جدا */
+  --card: #0a1331;        /* أفتح بقليل من الخلفية */
+  --border: #8fb0ff;      /* حدود فاتحة */
+  --dots: #6f86d8;
+  --pink: #ff4d6a;
+  --orange: #f47a4d;
+  --text: #f3f6ff;
+  --px: 4px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Tajawal", "Courier New", monospace;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* خطوط منقطة مثل الصورة */
+.dots {
+  width: 100%;
+  height: 4px;
+  background-image: radial-gradient(circle, var(--dots) 1px, transparent 1.5px);
+  background-size: 6px 4px;
+  opacity: .9;
+}
+.dots.top { position: fixed; top: 14px; left: 0; }
+
+.title {
+  position: fixed;
+  top: 34px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--pink);
+  letter-spacing: .5px;
+}
+.title span { color: var(--text); }
+
+.pixel-art svg { display: block; shape-rendering: crispEdges; image-rendering: pixelated; }
+
+/* السماء والنجوم */
+.sky { position: fixed; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: #cfe0ff;
+  animation: twinkle 2.4s steps(2) infinite;
+}
+@keyframes twinkle { 50% { opacity: .2; } }
+
+/* العناصر الزخرفية */
+.moon  { position: fixed; top: 9%; right: 6%; animation: bob 3s steps(4) infinite; }
+.cloud { position: fixed; opacity: .75; }
+.c1 { top: 22%; left: 6%; }
+.c2 { bottom: 28%; right: 12%; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+.ground {
+  position: fixed;
+  bottom: 9%;
+  left: 0;
+  width: 100%;
+}
+.creature { position: absolute; bottom: 4px; left: 8%; animation: hop 1.2s steps(2) infinite; }
+@keyframes hop { 50% { transform: translateY(-6px); } }
+
+/* المشهد */
+.scene {
+  position: relative;
+  z-index: 5;
+  width: min(92vw, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+/* البطاقة بحدود بكسلية */
+.card {
+  --gap: 18px;
+  position: absolute;
+  height: 210px;
+  background: var(--card);
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 26px;
+  font-family: inherit;
+  transition: top .35s steps(6), left .35s steps(6), width .35s steps(6), transform .2s steps(3);
+  /* حدود بكسلية بزوايا مقطوعة */
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--border),
+    0 var(--px) 0 0 var(--border),
+    calc(var(--px) * -1) 0 0 0 var(--border),
+    var(--px) 0 0 0 var(--border);
+  outline: none;
+}
+
+/* خط منقط داخلي */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px dotted var(--dots);
+  pointer-events: none;
+  opacity: .8;
+}
+
+.card .tag {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: .75rem;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.card .msg {
+  font-size: clamp(1.15rem, 4.6vw, 1.55rem);
+  line-height: 1.8;
+  font-weight: 700;
+}
+
+.card.front:hover { transform: translateY(-4px); }
+.card.front:active { transform: translateY(2px); }
+.card:focus-visible { box-shadow:
+    0 -4px 0 0 var(--orange), 0 4px 0 0 var(--orange),
+    -4px 0 0 0 var(--orange), 4px 0 0 0 var(--orange); }
+
+.card:not(.front) .msg,
+.card:not(.front) .tag { visibility: hidden; } /* يظهر فقط الجزء الصغير من الحدود */
+
+.card.pop { animation: pop .3s steps(4); }
+@keyframes pop { 50% { transform: translateY(-10px); } }
+
+.hint {
+  margin-top: 18px;
+  font-size: .9rem;
+  color: var(--dots);
+  animation: blink 1.2s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: .3; } }
+
+.counter { display: flex; gap: 8px; margin-top: 12px; }
+.counter i { width: 10px; height: 10px; background: #1b2a5c; display: block; }
+.counter i.on { background: var(--orange); }
+
+@media (max-width: 480px) {
+  .card { height: 200px; padding: 24px 18px; }
+  .moon, .cloud { transform: scale(.7); }
+  .creature { transform: scale(.8); }
+}
